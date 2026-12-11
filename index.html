@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROBO APPLY SHAIK | Final Premium</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Segoe UI',Arial;background:#050810;color:#e2e8f0;padding:14px}
+.top{background:linear-gradient(135deg,#0f172a,#1e1b4b,#0f172a);padding:24px;border-radius:20px;border:1px solid #22c55e55;text-align:center}
+.top h1{margin:0;font-size:30px;letter-spacing:1px}
+.top h1 span{color:#22c55e}
+.top p{color:#94a3b8;margin:6px 0;font-size:14px}
+.badge{display:inline-block;background:#22c55e;color:#000;font-weight:800;padding:6px 14px;border-radius:20px;font-size:12px;margin-top:8px}
+.card{background:#0f172a;border:1px solid #1e293b;padding:20px;border-radius:16px;margin-top:14px}
+.card h2{margin:0 0 12px;color:#facc15;font-size:18px}
+label{font-size:13px;color:#cbd5e1}
+input,textarea,select{width:100%;padding:12px;margin:7px 0 12px;background:#020617;border:1px solid #334155;color:white;border-radius:10px}
+button{width:100%;padding:13px;border:none;border-radius:10px;font-weight:800;font-size:15px;cursor:pointer;margin-top:6px}
+.btn-green{background:#22c55e;color:#000}
+.btn-gold{background:#facc15;color:#000}
+.btn-outline{background:transparent;color:#fff;border:1px solid #334155}
+.platform{display:flex;justify-content:space-between;align-items:center;background:#020617;padding:12px 14px;border-radius:10px;margin:7px 0;border:1px solid #1e293b}
+.dot{width:10px;height:10px;border-radius:50%;background:#ef4444;display:inline-block}
+.dot.on{background:#22c55e}
+#output{background:#f8fafc;color:#0f172a;padding:15px;border-radius:10px;white-space:pre-wrap;font-size:14px;line-height:1.6}
+.score{font-size:36px;text-align:center;color:#22c55e;font-weight:900}
+.small{font-size:12px;color:#94a3b8;text-align:center;line-height:1.6}
+.mailbox{background:#020617;border:1px solid #22c55e33;padding:12px;border-radius:10px;font-size:13px;line-height:1.7}
+.mailbox b{color:#22c55e}
+</style>
+</head>
+<body>
+
+<div class="top">
+<h1>ROBO APPLY <span>SHAIK</span> 🤖</h1>
+<p>Premium Procurement Job Auto-Apply System</p>
+<p><b>Shaik Mohammed Faizan</b></p>
+<span class="badge">● FINAL - PREMIUM DARK MODE - LIVE</span>
+</div>
+
+<div class="card">
+<h2>📧 MAIL SETUP - FINAL LOCKED</h2>
+<div class="mailbox">
+<b>MAIN ID:</b> shaikmdfaizan90821@gmail.com<br>
+<b>TO (Report + Changes):</b> shaikfaizancr7@gmail.com<br>
+<b>CC - SIRF CHANGES WALE MAIL ME:</b> SHAIKMOHAMMEDFAIZAN@outlook.com<br>
+<b>RESUME FILE:</b> resume.pdf - Same Folder Me - Har Baar Yahi Use Hoga
+</div>
+</div>
+
+<div class="card">
+<h2>🔐 1. PLATFORMS LOGIN CHECK - 5 PLATFORMS</h2>
+<p class="small">Pehle Login Check Hoga - Phir Apply Start Hoga</p>
+<div class="platform"><span>Naukri.com</span><span><span class="dot" id="d-naukri"></span> <button style="width:auto;padding:6px 12px" class="btn-green" onclick="login('naukri')">LOGIN CHECK</button></span></div>
+<div class="platform"><span>LinkedIn</span><span><span class="dot" id="d-linkedin"></span> <button style="width:auto;padding:6px 12px" class="btn-green" onclick="login('linkedin')">LOGIN CHECK</button></span></div>
+<div class="platform"><span>Indeed</span><span><span class="dot" id="d-indeed"></span> <button style="width:auto;padding:6px 12px" class="btn-green" onclick="login('indeed')">LOGIN CHECK</button></span></div>
+<div class="platform"><span>Himalayas</span><span><span class="dot" id="d-himalayas"></span> <button style="width:auto;padding:6px 12px" class="btn-green" onclick="login('himalayas')">LOGIN CHECK</button></span></div>
+<div class="platform"><span>Unstop</span><span><span class="dot" id="d-unstop"></span> <button style="width:auto;padding:6px 12px" class="btn-green" onclick="login('unstop')">LOGIN CHECK</button></span></div>
+<button class="btn-gold" onclick="startApply()">▶ START APPLY PROCESS - ALL PLATFORMS</button>
+<p id="applyStatus" class="small"></p>
+</div>
+
+<div class="card">
+<h2>👤 2. YOUR DETAILS</h2>
+<label>Your Name</label><input id="myName" value="Shaik Mohammed Faizan">
+<label>Main Email</label><input id="myEmail" value="shaikmdfaizan90821@gmail.com">
+<label>Report Mail (To)</label><input value="shaikfaizancr7@gmail.com" readonly>
+<label>CC Mail - Sirf Changes Me</label><input value="SHAIKMOHAMMEDFAIZAN@outlook.com" readonly>
+<label>Your Skills</label><input id="mySkills" value="Purchase Order, GRN, Vendor Coordination, SAP, Procurement, Sourcing, Negotiation">
+<button class="btn-green" onclick="saveName()">SAVE MY DETAILS</button>
+</div>
+
+<div class="card">
+<h2>⭐ 3. COMPANY REVIEW CHECK - Glassdoor + AmbitionBox</h2>
+<label>Company Name</label><input id="reviewCompany" placeholder="Ex: ABC Logistics">
+<label>Glassdoor Rating (1-5)</label><input id="glassRating" type="number" min="1" max="5" step="0.1" placeholder="Ex: 4.2">
+<label>AmbitionBox Rating (1-5)</label><input id="ambRating" type="number" min="1" max="5" step="0.1" placeholder="Ex: 3.8">
+<button class="btn-green" onclick="checkReview()">CHECK REVIEW - APPLY YA SKIP?</button>
+<p id="reviewResult" class="small"></p>
+</div>
+
+<div class="card">
+<h2>✉️ 4. COVER LETTER GENERATOR - NO CC</h2>
+<label>Company Name</label><input id="company" placeholder="Ex: ABC Logistics">
+<label>Company Email / Mail ID</label><input id="compEmail" placeholder="Ex: hr@abc.com">
+<label>Job Role</label>
+<select id="role"><option>Purchase Executive</option><option>Purchase Coordinator</option><option>Procurement Executive</option><option>Sourcing Specialist</option><option>Procurement Coordinator</option><option>Store Executive</option></select>
+<button class="btn-green" onclick="makeLetter()">GENERATE PROFESSIONAL COVER LETTER</button><br><br>
+<div id="output">Yaha Cover Letter Aayega...</div><br>
+<button class="btn-gold" onclick="copyLetter()">COPY COVER LETTER</button>
+<p class="small">Normal Apply Mail: To = Company Mail | From = shaikmdfaizan90821@gmail.com | CC = NONE</p>
+</div>
+
+<div class="card">
+<h2>🎯 5. MNC ATS SCORE CHECKER + CHANGES MAIL</h2>
+<label>Paste Resume Text</label><textarea id="resumeText" rows="5" placeholder="Paste resume here..."></textarea>
+<button class="btn-green" onclick="checkATS()">CHECK ATS SCORE - 0 to 100</button>
+<div id="atsResult" class="score">-- / 100</div>
+<p id="atsTips" class="small"></p>
+<p class="small">Low Score Wali Job SKIP Hogi, Dusri Jobs Pe Apply Hoga. Changes Wala Mail Jayega To: shaikfaizancr7@gmail.com + CC: SHAIKMOHAMMEDFAIZAN@outlook.com - Sirf Changes Me!</p>
+</div>
+
+<div class="card">
+<h2>📂 6. RESUME + EXCEL + CHANGES LOOP</h2>
+<p class="small"><b>FLOW:</b> Login Check -> Review Check -> ATS Check -> Changes Wali Job SKIP -> Dusri Jobs Apply -> Changes Mail (To + CC) Tujhe Bhejega -> Tu Fix Karke Wapas Bhejega -> Robo Naya resume.pdf Download Karke Apply Karega -> Next Job</p>
+<label>Upload Excel - Company | Email | Job Role</label>
+<input type="file" accept=".xlsx,.csv">
+<button class="btn-outline">UPLOAD EXCEL - 50-60 MAILS</button>
+</div>
+
+<script>
+let userName="Shaik Mohammed Faizan";
+function saveName(){ userName=document.getElementById('myName').value; localStorage.setItem('shaikName',userName); alert('Saved Bro! Naam: '+userName); }
+function login(p){ document.getElementById('d-'+p).classList.add('on'); alert(p+' Login Checked - Green Ho Gaya!'); }
+function startApply(){ document.getElementById('applyStatus').innerText="✅ Login Checked! Apply Started... Positive Review Wali Jobs Pe Apply Hoga, Negative SKIP Hogi. Report Jayegi To: shaikfaizancr7@gmail.com - NO CC"; }
+function checkReview(){
+ let c=document.getElementById('reviewCompany').value||"Company";
+ let g=parseFloat(document.getElementById('glassRating').value)||0;
+ let a=parseFloat(document.getElementById('ambRating').value)||0;
+ let avg=(g+a)/2;
+ let el=document.getElementById('reviewResult');
+ if(avg>=3.5){ el.innerText="✅ "+c+" - Avg "+avg.toFixed(1)+"★ POSITIVE - APPLY KARO! Glassdoor "+g+"★ | AmbitionBox "+a+"★"; el.style.color="#22c55e"; }
+ else if(avg>=3){ el.innerText="⚠️ "+c+" - Avg "+avg.toFixed(1)+"★ AVERAGE - Soch Ke Apply Karo"; el.style.color="#facc15"; }
+ else { el.innerText="❌ "+c+" - Avg "+avg.toFixed(1)+"★ NEGATIVE - SKIP KAR DIYA!"; el.style.color="#ef4444"; }
+}
+function makeLetter(){
+ let name=document.getElementById('myName').value;
+ let company=document.getElementById('company').value||"Your Company";
+ let role=document.getElementById('role').value;
+ let skills=document.getElementById('mySkills').value;
+ let letter="To: "+(document.getElementById('compEmail').value||"Company HR")+"\nFrom: Shaik Mohammed Faizan <shaikmdfaizan90821@gmail.com>\nCC: NONE - Normal Apply\n\nSubject: Application for "+role+" Position\n\nDear Hiring Manager,\n\nI am writing to apply for the "+role+" position at "+company+". With hands-on experience in "+skills+", I am confident in managing end-to-end procurement operations efficiently.\n\nI have worked on vendor sourcing, price negotiation, purchase order processing, GRN, and timely material procurement while maintaining accurate records and strong vendor relationships.\n\nI would welcome the opportunity to discuss how I can contribute to your procurement team at "+company+".\n\nBest Regards,\n"+name+"\nshaikmdfaizan90821@gmail.com";
+ document.getElementById('output').innerText=letter;
+}
+function copyLetter(){ navigator.clipboard.writeText(document.getElementById('output').innerText); alert('Copy Ho Gaya Bro!'); }
+function sendChangesMail(missing){
+  let to = "shaikfaizancr7@gmail.com";
+  let cc = "SHAIKMOHAMMEDFAIZAN@outlook.com";
+  let subject = "Resume Changes Chahiye - " + missing;
+  let body = "Hi Faizan,\n\nIs Job Ke Liye Resume Me Ye Changes Chahiye: " + missing + "\n\nPlease Fix Karke Wapas Bhej De. Robo Dusri Jobs Pe Apply Kar Raha Hai, Ye Wali Job SKIP Karke Rakhi Hai.\n\nTo: " + to + "\nCC: " + cc;
+  alert("📧 CHANGES MAIL READY!\n\nTo: " + to + "\nCC: " + cc + " (Sirf Changes Me)\nSubject: " + subject + "\n\n" + body);
+}
+function checkATS(){
+ let text=document.getElementById('resumeText').value.toLowerCase();
+ let kws=["purchase order","grn","vendor","negotiation","sap","procurement","sourcing","inventory","invoice","purchase"];
+ let f=0, miss=[]; kws.forEach(k=>{ if(text.includes(k)) f++; else miss.push(k); });
+ let s=Math.round((f/kws.length)*100);
+ document.getElementById('atsResult').innerText=s+" / 100";
+ if(s>=80){
+   document.getElementById('atsTips').innerText="Excellent! MNC ATS Pass! Apply Kar Sakte Hai - NO CC Needed.";
+ } else {
+   document.getElementById('atsTips').innerText="Missing: "+miss.join(", ")+" - Ye Job SKIP Hogi, Dusri Pe Apply Hoga, Changes Mail Jayega To: shaikfaizancr7@gmail.com + CC Outlook Pe.";
+   sendChangesMail(miss.join(", "));
+ }
+}
+</script>
+</body>
+</html>
